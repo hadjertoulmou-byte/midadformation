@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="home.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" href="images/logo.png" type="image/x-icon">
+    <style>
+      #home {
+  animation: slideDown 0.7s ease-in-out;
+}
+
+@keyframes slideDown {
+  0% {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-section {
+  opacity: 0; /* Start hidden */
+  transform: translateY(-30px); /* Start from above */
+  transition: opacity 0.7s ease-in-out, transform 0.5s ease-in-out; /* Smooth transition */
+}
+
+.animate-section.visible {
+  opacity: 1; /* Fade in */
+  transform: translateY(0); /* Move to original position */
+}
+
+.animate-card {
+        opacity: 0.2; /* Start hidden */
+        transform: translateY(50px); /* Start from below */
+        transition: opacity 0.7s ease-in-out, transform 0.5s ease-in-out; /* Smooth transition */
+      }
+  
+      .animate-card.visible {
+        opacity: 1; /* Fade in */
+        transform: translateY(0); /* Move to original position */
+      }
+
+
+
+    </style>
+
+    <title>Ecole MIDAD</title>
+</head>
+<body>
+    <header class="shadow-md font-sans tracking-wide relative z-50">
+  <div class="flex items-center justify-between px-10 py-2 bg-white min-h-[70px]">
+
+    <!-- LOGO -->
+    <a href="home.html">
+      <img src="images/midad2.png" alt="logo" class="w-28">
+    </a>
+
+    <!-- MENU DESKTOP + MOBILE -->
+    <div id="collapseMenu"
+         class="max-lg:hidden lg:block max-lg:before:fixed max-lg:before:bg-black max-lg:before:opacity-50 
+                max-lg:before:inset-0 max-lg:before:z-50">
+
+      <!-- BOUTON FERMER (visible que en mobile) -->
+      <button id="toggleClose"
+              class="lg:hidden fixed top-2 right-4 z-[100] rounded-full bg-white p-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 fill-black" viewBox="0 0 320.591 320.591">
+          <path d="M30.391 318.583a30.37 30.37 0 0 1-21.56-7.288c-11.774-11.844-11.774-30.973 0-42.817L266.643 10.665c12.246-11.459 31.462-10.822 42.921 1.424 10.362 11.074 10.966 28.095 1.414 39.875L51.647 311.295a30.366 30.366 0 0 1-21.256 7.288z"></path>
+          <path d="M287.9 318.583a30.37 30.37 0 0 1-21.257-8.806L8.83 51.963C-2.078 39.225-.595 20.055 12.143 9.146c11.369-9.736 28.136-9.736 39.504 0l259.331 257.813c12.243 11.462 12.876 30.679 1.414 42.922-.456.487-.927.958-1.414 1.414a30.368 30.368 0 0 1-23.078 7.288z"></path>
+        </svg>
+      </button>
+
+      <!-- LISTE MENU -->
+      <ul
+        class="lg:flex lg:gap-x-5 max-lg:space-y-3 max-lg:fixed max-lg:bg-white 
+               max-lg:w-1/2 max-lg:min-w-[300px] max-lg:top-0 max-lg:left-0 
+               max-lg:p-6 max-lg:h-full max-lg:shadow-md max-lg:overflow-auto z-50">
+
+        <!-- Logo Mobile -->
+        <li class="mb-6 hidden max-lg:block">
+          <a href="home.html">
+            <img src="images/midad2.png" alt="logo" class="w-36">
+          </a>
+        </li>
+
+        <li class="max-lg:border-b max-lg:py-3 px-3">
+          <a href="home.html" class="hover:text-[#0D5A6B] text-[#333] block font-bold text-[17px]">
+            Accueil
+          </a>
+        </li>
+
+        <li class="max-lg:border-b max-lg:py-3 px-3">
+          <a href="#about" class="hover:text-[#0D5A6B] text-[#333] block font-bold text-[17px]">
+            À propos de nous
+          </a>
+        </li>
+
+        <li class="max-lg:border-b max-lg:py-3 px-3">
+          <a href="#courses" class="hover:text-[#0D5A6B] text-[#333] block font-bold text-[17px]">
+            Formations
+          </a>
+        </li>
+
+        
+
+        <li class="max-lg:border-b max-lg:py-3 px-3">
+          <a href="#contact" class="hover:text-[#0D5A6B] text-[#333] block font-bold text-[17px]">
+            Contact
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- BOUTON HAMBURGER (mobile seulement) -->
+    <div class="flex max-lg:ml-auto lg:hidden">
+      <button id="toggleOpen">
+        <svg class="w-7 h-7" fill="#000" viewBox="0 0 20 20">
+          <path fill-rule="evenodd"
+            d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+            clip-rule="evenodd"></path>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+
+           <!-- *************HOME***************** -->
+
+           <section class="flex flex-col items-center text-l h-full p-4 md:flex-row relative md:h-[calc(100vh-85px)] bg-[#e3edf8] top-0 justify-center  md:p-32" id="home">
+            <div class="text p-2 w-full mt-2 md:w-[45%] md:pr-3">
+              <h1 class="animate-slide-down text-4xl md:text-5xl font-bold mb-6 md:!leading-[55px]">Ecole Midad Formation</h1>
+              <p>Notre école, agréée par l'État, propose des formations certifiées conçues pour vous préparer aux métiers les plus demandés. Grâce à un accompagnement personnalisé et des programmes adaptés, nous vous aidons à développer les compétences nécessaires pour réussir dans le monde professionnel. Rejoignez-nous dès aujourd'hui et donnez un nouvel élan à votre carrière !</p>
+              <a href="course.html"><button type="button"
+                class=".circular-button float-right md:float-right relative top-5 right-2 px-7 py-2.5 rounded-lg text-white text-sm tracking-wider font-medium border border-current outline-none bg-cyan-800 hover:bg-cyan-700 active:bg-cyan-800">Découvrez nos formations</button></a>
+            </div>
+            <div class="image flex justify-end w-[78%] lg:w-[45%]  pt-3 my-3 md:w-[45%] md:pr-8 pt-0 md:my-0">
+              <img class="w-[100%] md:w-[65%]" src="images/etuddd.jpg" alt="">
+            </div>
+          </section>  
+
+
+
+         <!-- *************ABOUT***************** -->
+
+
+      <section id="about" class="animate-section flex flex-col items-center text-l h-full px-4 py-4 md:flex-row md:h-[100vh] relative top-0 justify-center p-32">
+        <div class="flex w-[90%] hidden md:w-[45%] md:block pt-3 my-3 md:w-[45%] pt-0 md:my-0">
+          <img class="w-[100%] md:w-[75%] " src="images/home3.jpg" alt="">
+      </div> 
+
+        <div class=" md:w-[45%]">
+          <h1 class="w-full text-3xl mt-3 md:text-4xl md:mt-0 text-4xl font-bold mb-6 md:!leading-[55px]">Pourquoi nous faire confiance</h1>
+          <img class="w-[85%] mx-auto m-4 md:hidden md:w-[75%]" src="images/home3.jpg" alt="">
+          <p>Avec plus de 18 ans d'expérience dans le domaine de la formation, notre école s'est forgée une solide réputation grâce à la qualité et la diversité de nos programmes. Agréés par l'État, nos cursus sont spécialement conçus pour répondre aux besoins du marché de l'emploi et des exigences professionnelles actuelles. Nos formateurs, experts dans leurs domaines, vous accompagnent tout au long de votre parcours pour garantir votre réussite. Choisir notre école, c'est opter pour une formation reconnue et un avenir professionnel assuré.</p>
+          <a href="course.html"><button type="button"
+        class="float-right relative top-8 right-2 px-7 py-2.5 rounded-lg text-white text-sm tracking-wider font-medium border border-current outline-none bg-cyan-800 hover:bg-cyan-700 active:bg-cyan-800">Nos formations</button></a>
+
+        </div>
+
+        
+        
+      </section>
+
+
+
+           <!-- *************COURSE***************** -->
+
+
+           <section class="flex flex-col items-center p-4 text-l w-full h-full md:justify-between relative top-0 md:px-32 flex flex-col" id="courses">
+        <h1 class="w-full text-3xl mt-3 text-center md:text-center md:text-4xl text-4xl font-bold mb-6 md:!leading-[55px]">Découvrez nos formations</h1>
+        <p class=" md:px-8 pb-3 text-center text-gray-600">Explorez des formations variées et certifiées dans des domaines tels que l'informatique, le marketing, le design ou la cuisine. Acquérez les compétences essentielles pour booster votre carrière et atteignez vos objectifs professionnels.</p>
+        <div class="w-full grid grid-cols-1 lg:grid-cols-3 lg:px-32 sm:grid-cols-2 sm:gap-3" id="course">
+          <div
+      class=" animate-card  bg-white shadow-[0_4px_12px_-5px_rgba(0,0,0,0.4)] w-full max-w-sm rounded-lg overflow-hidden mx-auto font-[sans-serif] mt-4">
+      <div class="h-[256px]">
+        <img src="images/langues.jpg" class="h-[256px] w-full" />
+      </div>
+
+      <div class="p-6">
+        <h3 class="text-gray-800 text-xl font-bold">Langues</h3>
+        <p class="mt-4 text-sm text-gray-500 leading-relaxed">Profitez de cours dans plusieurs langues, telles que le français, l'anglais, l'espagnol, l'italien et le turc. En plus de l'apprentissage, des préparations aux tests internationaux comme le TOEFL et l'IELTS sont proposées, vous permettant de valider vos compétences et de vous ouvrir à des opportunités à l'échelle mondiale.
+
+
+        </p>
+        <a href="course.html#langue"><button type="button"
+          class="mt-6 px-4 py-2.5 rounded-lg text-white text-sm tracking-wider border-none outline-none bg-cyan-800 hover:bg-cyan-700 active:bg-cyan-800">Voir</button></a>
+      </div>
+    </div>
+
+    <div
+      class="animate-card  bg-white shadow-[0_4px_12px_-5px_rgba(0,0,0,0.4)] w-full max-w-sm rounded-lg overflow-hidden mx-auto font-[sans-serif] mt-4">
+      <div class="h-[256px]">
+        <img src="images/info.jpg" class="h-[256px] w-full" />
+      </div>
+
+      <div class="p-6">
+        <h3 class="text-gray-800 text-xl font-bold">Informatique</h3>
+        <p class="mt-4 text-sm text-gray-500 leading-relaxed">Plongez dans le monde de la programmation avec des cours dédiés à plusieurs langages tels que Python, C, Java, et PHP. Que vous soyez débutant ou avancé, ces formations vous offrent des compétences solides en développement web, création d'applications et gestion de bases de données, pour répondre aux exigences des métiers du numérique.
+        </p>
+        <a href="course.html#info"><button type="button"
+          class="mt-6 px-4 py-2.5 rounded-lg text-white text-sm tracking-wider border-none outline-none bg-cyan-800 hover:bg-cyan-700 active:bg-cyan-800">Voir</button></a>
+      </div>
+    </div>
+
+    <div
+      class="animate-card  bg-white shadow-[0_4px_12px_-5px_rgba(0,0,0,0.4)] w-full max-w-sm rounded-lg overflow-hidden mx-auto font-[sans-serif] mt-4">
+      <div class="min-h-[256px]">
+        <img src="images/design.jpg" class="h-[256px] w-full" />
+      </div>
+
+      <div class="p-6">
+        <h3 class="text-gray-800 text-xl font-bold">Design</h3>
+        <p class="mt-4 text-sm text-gray-500 leading-relaxed">Plongez dans l'univers du design digital avec des formations en conception graphique, animation et design UX/UI. Apprenez à utiliser des outils tels que Adobe Creative Suite et Figma pour créer des visuels captivants et des expériences utilisateurs intuitives, tout en maîtrisant les techniques nécessaires pour répondre aux exigences du marché.</p>
+        <a href="course.html#design"><button type="button"
+          class="mt-6 px-4 py-2.5 rounded-lg text-white text-sm tracking-wider border-none outline-none bg-cyan-800 hover:bg-cyan-700 active:bg-cyan-800">Voir</button></a>
+      </div>
+    </div>
+
+    <div
+      class="animate-card  bg-white shadow-[0_4px_12px_-5px_rgba(0,0,0,0.4)] w-full max-w-sm rounded-lg overflow-hidden mx-auto font-[sans-serif] mt-4">
+      <div class="min-h-[256px]">
+        <img src="images/marketing.jpg" class="h-[256px] w-full" />
+      </div>
+
+      <div class="p-6">
+        <h3 class="text-gray-800 text-xl font-bold">Marketing</h3>
+        <p class="mt-4 text-sm text-gray-500 leading-relaxed">Acquérez des compétences essentielles en marketing digital et stratégique. Apprenez à utiliser des outils performants pour maîtriser le SEO, les réseaux sociaux et la publicité en ligne. Grâce à ces formations, développez des campagnes efficaces et maximisez la visibilité de votre marque dans un marché compétitif.</p>
+        <a href="course.html#marketing"><button type="button"
+          class="mt-6 px-4 py-2.5 rounded-lg text-white text-sm tracking-wider border-none outline-none bg-cyan-800 hover:bg-cyan-700 active:bg-cyan-800">Voir</button></a>
+      </div>
+    </div>
+
+    <div
+      class="animate-card  bg-white shadow-[0_4px_12px_-5px_rgba(0,0,0,0.4)] w-full max-w-sm rounded-lg overflow-hidden mx-auto font-[sans-serif] mt-4">
+      <div class="min-h-[256px]">
+        <img src="images/cuisine.jpg" class="h-[256px] w-full" />
+      </div>
+
+      <div class="p-6">
+        <h3 class="text-gray-800 text-xl font-bold">Atelier de cuisine</h3>
+        <p class="mt-4 text-sm text-gray-500 leading-relaxed">Perfectionnez vos talents culinaires avec des ateliers dédiés à la pâtisserie et à la cuisine salée. Apprenez à réaliser des macarons, des pâtes fraîches et des plats variés, sous la supervision de chefs expérimentés. Ces cours pratiques sont conçus pour tous les niveaux, vous permettant de maîtriser des techniques de pro et d’impressionner vos convives.     </p>
+        <a href="course.html#cuisine"><button type="button"
+          class="mt-6 px-4 py-2.5 rounded-lg text-white text-sm tracking-wider border-none outline-none bg-cyan-800 hover:bg-cyan-700 active:bg-cyan-800">Voir</button></a>
+      </div>
+    </div>
+
+    <div
+      class="animate-card  bg-white shadow-[0_4px_12px_-5px_rgba(0,0,0,0.4)] w-full max-w-sm rounded-lg overflow-hidden mx-auto font-[sans-serif] mt-4">
+      <div class="min-h-[256px]">
+        <img src="images/maintenance.png" class="h-[256px] w-full" />
+      </div>
+
+      <div class="p-6">
+        <h3 class="text-gray-800 text-xl font-bold">Maintenance</h3>
+        <p class="mt-4 text-sm text-gray-500 leading-relaxed">Renforcez vos compétences en maintenance avec des formations pratiques axées sur la réparation et l'entretien d'équipements techniques et de systèmes mécaniques. Apprenez à diagnostiquer des pannes et à assurer la sécurité des installations, tout en acquérant des connaissances indispensables pour répondre aux besoins du secteur industriel.</p>
+        <a href="course.html#maintenance"><button type="button"
+          class="mt-6 px-4 py-2.5 rounded-lg text-white text-sm tracking-wider border-none outline-none bg-cyan-800 hover:bg-cyan-700 active:bg-cyan-800">Voir</button></a>
+      </div>
+    </div>
+        </div>
+        <a href="course.html"><button type="button"
+        class="my-5 bg-transparent py-2.5 min-w-[150px] shadow-lg shadow-cyan-700/60 shadow-cyan-700 rounded-full text-black text-sm tracking-wider font-medium outline-none border-1 border-cyan-700 active:shadow-inner">Voir tout</button></a>
+              </section>
+
+      
+   
+
+
+
+               <!-- *************CONTACT***************** -->
+
+
+        <section class="animate-section flex justify-center flex-col p-4 items-center text-l h-full md:flex-row space-x-3 items-center relative top-0 md:px-32 flex h-[73vh] bg-[#e3edf8]" id="contact">
+          <div class="w-[50%] h-[20%] md:w-[40%]">
+            <iframe class="w-full hidden md:block md:w-[80%] md:h-[250px] lg:w-[430px] lg:h-[350px]" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3197.904632640538!2d3.181422775683986!3d36.72485157226878!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128e5129b5469ff3%3A0xfd27338a320e4c5b!2sEcole%20Midad%20universit%C3%A9!5e0!3m2!1sfr!2sdz!4v1729202500267!5m2!1sfr!2sdz"  style="border: 1px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div> 
+  
+          <div class="md:w-[50%]">
+            <h1 class="text-3xl md:text-4xl font-bold mb-6 md:!leading-[55px]">Contactez nous </h1>
+            <div class="w-[70%] mx-auto mb-3 h-[250px] md:hidden">
+              <iframe class="w-full h-[90%]" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3197.904632640538!2d3.181422775683986!3d36.72485157226878!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128e5129b5469ff3%3A0xfd27338a320e4c5b!2sEcole%20Midad%20universit%C3%A9!5e0!3m2!1sfr!2sdz!4v1729202500267!5m2!1sfr!2sdz"  style="border: 1px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div> 
+            <p>Besoin d'informations ou de conseils ? Notre équipe est à votre disposition pour répondre à toutes vos questions. N'hésitez pas à nous contacter pour en savoir plus sur nos formations ou pour toute autre demande.</p>
+            <div class="space-x-4 flex md:space-x-5 justify-center items-center m-11">
+
+
+              <a href="https://web.facebook.com/ecolemidadformation" target="_blank">
+                <button type="button"
+                  class="w-10 h-10 inline-flex items-center justify-center rounded-full border-none outline-none bg-blue-600 hover:bg-blue-700 active:bg-blue-600">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16px" fill="#fff" viewBox="0 0 155.139 155.139">
+                    <path d="M89.584 155.139V84.378h23.742l3.562-27.585H89.584V39.184c0-7.984 2.208-13.425 13.67-13.425l14.595-.006V1.08C115.325.752 106.661 0 96.577 0 75.52 0 61.104 12.853 61.104 36.452v20.341H37.29v27.585h23.814v70.761h28.48z"
+                      data-original="#010002" />
+                  </svg>
+                </button>
+              </a>
+            
+              <a href="https://www.instagram.com/ecole_midad_formation" target="_blank">
+                <button type="button"
+                  class="w-10 h-10 inline-flex items-center justify-center rounded-full border-none outline-none bg-[#ea0065] hover:bg-[#ea0065d6] active:bg-[#ea0065]">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16px" fill="#fff" viewBox="0 0 512 512">
+                    <path d="M301 256c0 24.852-20.148 45-45 45s-45-20.148-45-45 20.148-45 45-45 45 20.148 45 45zm0 0"
+                      data-original="#000000" />
+                    <path
+                      d="M332 120H180c-33.086 0-60 26.914-60 60v152c0 33.086 26.914 60 60 60h152c33.086 0 60-26.914 60-60V180c0-33.086-26.914-60-60-60zm-76 211c-41.355 0-75-33.645-75-75s33.645-75 75-75 75 33.645 75 75-33.645 75-75 75zm86-146c-8.285 0-15-6.715-15-15s6.715-15 15-15 15 6.715 15 15-6.715 15-15 15zm0 0"
+                      data-original="#000000" />
+                    <path
+                      d="M377 0H135C60.562 0 0 60.563 0 135v242c0 74.438 60.563 135 135 135h242c74.438 0 135-60.563 135-135V135C512 60.562 451.437 0 377 0zm45 332c0 49.625-40.375 90-90 90H180c-49.625 0-90-40.375-90-90V180c0-49.625 40.375-90 90-90h152c49.625 0 90 40.375 90 90zm0 0"
+                      data-original="#000000" />
+                  </svg>
+                </button>
+              </a>
+            
+              <a href="mailto:ecolemidad@gmail.com">
+                <button type="button"
+                  class="w-10 h-10 inline-flex items-center justify-center rounded-full border-none outline-none bg-red-600 hover:bg-red-700 active:bg-red-600">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="#fff" viewBox="0 0 48 48" width="16px">
+                    <path fill="#fff" d="M6,12v24h36V12L24,27L6,12z"/>
+                    <path fill="#e0e0e0" d="M42,12H6l18,15L42,12z"/>
+                    <path fill="#f44336" d="M6,12l18,15L42,12v4.988l-18,15L6,16.988V12z"/>
+                    <path fill="#e0e0e0" d="M6 36V16.988l18 15 18-15V36z"/>
+                  </svg>
+                </button>
+              </a>
+            
+              <a href="https://www.tiktok.com/@cole.midad.format" target="_blank">
+                <button type="button"
+                  class="w-10 h-10 inline-flex items-center justify-center rounded-full border-none outline-none bg-[#000] hover:bg-[#333] active:bg-[#000]">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#fff" class="bi bi-tiktok " viewBox="0 0 16 16">
+                    <path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"/>
+                  </svg>
+                </button>
+              </a>
+            
+              <a href="https://wa.me/213552831965" target="_blank">
+                <button type="button"
+                  class="w-10 h-10 inline-flex items-center justify-center rounded-full border-none outline-none bg-[#4caf50] hover:bg-[#4caf10] active:bg-[#4caf50]">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16px" fill="#fff" viewBox="0 0 512 512">
+                    <path fill="#fff"
+                      d="M256.064 0h-.128C114.784 0 0 114.816 0 256c0 56 18.048 107.904 48.736 150.048l-31.904 95.104 98.4-31.456C155.712 496.512 204 512 256.064 512 397.216 512 512 397.152 512 256S397.216 0 256.064 0z"
+                      data-original="#4caf50" />
+                    <path fill="#4caf50"
+                      d="M405.024 361.504c-6.176 17.44-30.688 31.904-50.24 36.128-13.376 2.848-30.848 5.12-89.664-19.264-75.232-31.168-123.68-107.616-127.456-112.576-3.616-4.96-30.4-40.48-30.4-77.28s19.2-54.656 27.04-62.272c6.176-6.208 16.256-8.832 25.6-8.832 3.104 0 5.824.16 8.32.288 7.36.32 11.04.768 15.84 12.384 6.176 14.944 21.088 51.2 22.848 54.976 1.792 3.776 3.2 8.48.64 13.44-6.304 12.64-12.544 19.712-18.88 25.184-2.88 2.496-5.76 5.76-2.496 11.328 13.792 24.096 49.664 51.008 75.36 59.68 5.76 1.824 9.12 1.6 12.832-1.792 3.616-3.552 16.128-18.848 20.384-25.312 4.256-6.496 8.544-5.44 14.08-3.136 5.568 2.336 35.328 16.64 41.472 19.744 6.144 3.136 10.24 4.608 11.712 7.232 1.472 2.656 1.472 16-4.672 33.44z"
+                      data-original="#000000" />
+                  </svg>
+                </button>
+              </a>
+            </div>
+            
+          </div>
+        </section>
+
+
+
+
+
+
+
+        <section class="animate-section my-12 p-4 md:my-24">
+          <div class="mb-16 text-center">
+            <h2 class="md:text-4xl text-3xl font-extrabold">Ce que disent nos clients satisfaits</h2>
+          </div>
+          <div class="grid md:grid-cols-3 md:py-16 gap-8 max-w-7xl max-md:max-w-lg mx-auto relative">
+            <div
+              class="bg-[#e3edf8] lg:max-w-[70%] max-w-[80%] h-full w-full inset-0 mx-auto rounded-3xl absolute max-md:hidden">
+            </div>
+            <div class="animate-card h-auto lg:p-6 p-4 rounded-md mx-auto bg-white relative max-md:shadow-md">
+              <div>
+                <img src="images/woman.jpg" class="w-12 h-12 rounded-full" />
+                <h4 class="whitespace-nowrap font-semibold mt-2">Nas Sma</h4>
+                
+              </div>
+              <div class="mt-4">
+                <p>J'ai suivi des cours d'anglais et français chez Midad, et je suis très satisfait des résultats ! Les méthodes d'enseignement sont innovantes et efficaces. Maintenant, je me sens beaucoup plus à l'aise pour communiquer dans ces langues.</p>
+              </div>
+            </div>
+            <div class="animate-card h-auto lg:p-6 p-4 rounded-md mx-auto bg-white relative max-md:shadow-md">
+              <div>
+                <img src="images/men.jpg" class="w-12 h-12 rounded-full" />
+                <h4 class="whitespace-nowrap font-semibold mt-2">Redouane Bouali</h4>
+                
+              </div>
+              <div class="mt-4">
+                <p>La formation en développement web était exactement ce dont j'avais besoin pour me lancer dans ma carrière. Les projets pratiques m'ont permis de développer un portfolio solide. Merci, Midad, pour cette expérience enrichissante !</p>
+              </div>
+            </div>
+            <div class="animate-card h-auto lg:p-6 p-4 rounded-md mx-auto bg-white relative max-md:shadow-md">
+              <div>
+                <img src="images/men2.jpg" class="w-12 h-12 rounded-full" />
+                <h4 class="whitespace-nowrap font-semibold mt-2">Houssam Kari</h4>
+                
+              </div>
+              <div class="mt-4">
+                <p>La formation en marketing digital à Midad a été révélatrice pour moi. Les cours couvraient tout, des réseaux sociaux à l'optimisation SEO, et j'ai pu appliquer immédiatement ce que j'ai appris dans mon emploi. Je recommande vivement cette formation à tous ceux qui souhaitent évoluer dans ce domaine !</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+
+
+
+         <!-- *************FOOTER***************** -->
+
+
+
+        <footer class="bg-cyan-800 text-white px-4 sm:px-10 pt-12 pb-3 mt-30 leading-tight">
+          <div class="grid max-sm:grid-cols-1 max-lg:grid-cols-2 lg:grid-cols-5 lg:gap-8 max-lg:gap-8">
+            <div class="lg:col-span-2">
+              <h4 class="text-xl font-semibold mb-6">Ecole Midad Formation</h4>
+                <p class="text-sm md:text-md leading-normal">Fort de 18 ans d'expérience, notre école Midad propose des formations de qualité, agrées par l'État, dans des domaines tels que l'informatique, le marketing et les langues. Nos formateurs expérimentés garantissent un apprentissage adapté aux exigences du marché.</p>
+                <!-- <img class="mx-auto h-28 mt-3" src="images/midad3.png" alt=""> -->
+            </div>
+    
+            <div class="text-sm md:text-md leading-tight">
+              <h4 class="text-xl font-semibold mb-6">Formations</h4>
+              <ul class="space-y-4">
+                <li><a href="course.html#langue">Langues</a></li>
+                <li><a href="course.html#info">Informatique
+              </a></li>
+                <li><a href="course.html#design">Design
+                    </a></li>
+                <li><a href="course.html#marketing">Digital Marketing</a></li>
+                <li><a href="course.html#cuisine">Atelier de cuisine</a></li>
+
+              </ul>
+            </div>
+    
+            <div class="text-sm md:text-md">
+              <h4 class="text-xl font-semibold mb-6">Horaires de travail</h4>
+              <ul class="space-y-4">
+                <li><a href="javascript:void(0)">Samedi - Vendredi</a>
+                </li>
+                <li><a href="javascript:void(0)">7/7jrs</a>
+                </li>
+                <li><a href="javascript:void(0)">09:00 - 20:00</a>
+                </li>
+                
+              </ul>
+            </div>
+    
+            <div class="text-sm md:text-md">
+              <h4 class="text-xl font-semibold mb-6">Contactez-nous</h4>
+              <ul class="space-y-4">
+                <li>
+                  <a href="https://www.facebook.com/votre_page" class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-geo-alt-fill mr-3" viewBox="0 0 16 16">
+                      <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/>
+                    </svg>  Bab Ezzouar, Alger
+                  </a>
+              </li>
+                <li>
+                    <a href="https://web.facebook.com/ecolemidadformation" class="flex items-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16px" fill="#fff" viewBox="0 0 155.139 155.139" class="mr-3">
+                        <path d="M89.584 155.139V84.378h23.742l3.562-27.585H89.584V39.184c0-7.984 2.208-13.425 13.67-13.425l14.595-.006V1.08C115.325.752 106.661 0 96.577 0 75.52 0 61.104 12.853 61.104 36.452v20.341H37.29v27.585h23.814v70.761h28.48z"
+                          data-original="#010002" />
+                      </svg>  Ecole Midad Formation
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.instagram.com/ecole_midad_formation" class="flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm0 22.2c-5.67 0-10.2-4.53-10.2-10.2S6.33 1.8 12 1.8 22.2 6.33 22.2 12 17.67 22.2 12 22.2zm6.6-15.6c-.78 0-1.4.62-1.4 1.4s.62 1.4 1.4 1.4 1.4-.62 1.4-1.4-.62-1.4-1.4-1.4zm-6.6 1.4c-2.2 0-4 1.8-4 4s1.8 4 4 4 4-1.8 4-4-1.8-4-4-4zm0 6.6c-1.32 0-2.4-1.08-2.4-2.4s1.08-2.4 2.4-2.4 2.4 1.08 2.4 2.4-1.08 2.4-2.4 2.4z"/></svg>
+                        Ecole Midad Formation
+                    </a>
+                </li>
+                <li>
+                    <a href="mailto:midadformation1@gmail.com" class="flex items-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" class="bi bi-envelope mr-3" viewBox="0 0 16 16">
+                        <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/>
+                      </svg>midadformation1@gmail.com
+                    </a>
+                </li>
+                <li>
+                    <a href="https://wa.me/213552831965" class="flex items-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" class="bi bi-telephone-fill mr-3" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/>
+                      </svg>   (+213) 5 52 83 19 65
+                    </a>
+                </li>
+            </ul>
+            
+            </div>
+          </div>
+    
+          <hr class="my-3" />
+    
+          <p class="text-center text-sm md:text-md">
+            Copyright © 2025 - 
+            
+            All Rights Reserved.
+          </p>
+        </footer>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+        var toggleOpen = document.getElementById('toggleOpen');
+var toggleClose = document.getElementById('toggleClose');
+var collapseMenu = document.getElementById('collapseMenu');
+
+function handleClick() {
+  if (collapseMenu.style.display === 'block') {
+    collapseMenu.style.display = 'none';
+  } else {
+    collapseMenu.style.display = 'block';
+  }
+}
+
+toggleOpen.addEventListener('click', handleClick);
+toggleClose.addEventListener('click', handleClick);
+    </script>
+
+<script>
+  // Function to handle intersection
+  const observerOptions = {
+    root: null, // Use the viewport as the root
+    threshold: 0.1 // Trigger when 10% of the section is visible
+  };
+
+  const sections = document.querySelectorAll('.animate-section');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible'); // Add the visible class when the section is in view
+        observer.unobserve(entry.target); // Stop observing after it becomes visible
+      }
+    });
+  }, observerOptions);
+
+  // Observe each section
+  sections.forEach(section => {
+    observer.observe(section);
+  });
+</script>
+
+<script>
+  const observerOption = {
+    root: null,
+    threshold: 0.1
+  };
+
+  const cards = document.querySelectorAll('.animate-card');
+
+  const observe = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible'); // Add the visible class when the card is in view
+        entry.target.style.transitionDelay = `${index * 0.1}s`; // Stagger animation by index
+        observe.unobserve(entry.target); // Stop observing after it becomes visible
+      }
+    });
+  }, observerOption);
+
+  cards.forEach(card => {
+    observe.observe(card);
+  });
+</script>
+
+
+
+    
+</body>
+</html>
